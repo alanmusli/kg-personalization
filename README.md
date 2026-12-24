@@ -27,15 +27,18 @@ source .venv/bin/activate
 # Install all dependencies
 pip install -r requirements.txt
 
+# Create your local config, then edit .env (Ollama URL, Neo4j password)
+cp .env.example .env
+
 
 #Run the Ollama
 ollama run qwen2.5:7b
 
-#Run the container
+#Run the container (NEO4J_AUTH must match NEO4J_USER/NEO4J_PASSWORD in .env)
 docker run -d \
   --name neo4j-lamp \
   -p 7474:7474 -p 7687:7687 \
-  -e NEO4J_AUTH=neo4j/password123 \
+  -e NEO4J_AUTH=neo4j/<your-password> \
   neo4j:latest
 
 #Initialize Database Schema & Build Knowledge Graph

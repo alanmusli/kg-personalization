@@ -1,4 +1,7 @@
-import time
+import os, sys, time
+
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
 from src.data_loader.dataset_parser import DataParser
 from src.extraction.entity_extractor import EntityExtractor
 from src.extraction.resolver import EntityResolver
@@ -12,7 +15,7 @@ def main():
     # 1. Initialize Clients and Dependencies
     # Adjust Neo4j connection parameters to match your setup
     neo4j_client = Neo4jClient()
-    extractor = EntityExtractor(model="qwen2.5:7b")
+    extractor = EntityExtractor()
     resolver = EntityResolver()
     builder = GraphBuilder(extractor, resolver, neo4j_client)
 

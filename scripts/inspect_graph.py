@@ -1,8 +1,12 @@
+import os, sys
+
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
 from src.graph.neo_client import Neo4jClient
 
 
 def inspect_graph():
-    db = Neo4jClient(uri="bolt://localhost:7687", user="neo4j", password="password123")
+    db = Neo4jClient()
 
     print("=== 1. Број на јазли по тип (Node Labels) ===")
     records = db.run_query("MATCH (n) RETURN labels(n) AS label, count(*) AS count ORDER BY count DESC")

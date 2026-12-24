@@ -12,3 +12,4 @@ rank_bm25
 sentence-transformers
 matplotlib
 streamlit
+python-dotenv

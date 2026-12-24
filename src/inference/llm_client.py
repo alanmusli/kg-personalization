@@ -1,13 +1,14 @@
 import ollama, re
 from ollama import Client
+from config.settings import OLLAMA_BASE_URL, OLLAMA_MODEL
 from src.retrieval.context_builder import ContextBuilder
 from src.graph.neo_client import Neo4jClient
 
 class InferenceClient:
-    def __init__(self, model: str = "qwen2.5:7b", host: str = "http://100.121.134.70:11434"):
+    def __init__(self, model: str = OLLAMA_MODEL, host: str = OLLAMA_BASE_URL):
         self.model = model
         self.client = Client(host=host)
-        self.db_client = Neo4jClient(uri="bolt://localhost:7687", user="neo4j", password="password123")
+        self.db_client = Neo4jClient()
 
 
     def predict(self, prompt: str) -> str:
@@ -66,7 +67,7 @@ def run_baseline(user_id: str, query: str) -> str:
 
 def run_rag(user_id: str, query: str, retriever=None) -> str:
     client = get_client()
-    db = Neo4jClient(uri="bolt://localhost:7687", user="neo4j", password="password123")
+    db = Neo4jClient()
     results = db.run_query("""
           MATCH (u:User {user_id: $uid})-[r:REVIEWED]->(m:Movie)
           RETURN m.title AS title, r.tag AS tag

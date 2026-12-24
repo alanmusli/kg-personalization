@@ -1,8 +1,9 @@
 from neo4j import GraphDatabase
+from config.settings import NEO4J_PASSWORD, NEO4J_URI, NEO4J_USER
 
 class Neo4jClient:
-    def __init__(self, uri="bolt://localhost:7687",
-                 user="neo4j", password="password123"):
+    def __init__(self, uri=NEO4J_URI,
+                 user=NEO4J_USER, password=NEO4J_PASSWORD):
         self.driver = GraphDatabase.driver(uri, auth=(user, password))
 
     def run_query(self, query: str, parameters: dict = None):

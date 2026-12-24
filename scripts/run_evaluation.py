@@ -37,7 +37,7 @@ def evaluate(n_samples=20):
         print("Please ensure they are downloaded before running evaluation.")
         return
 
-    db = Neo4jClient(uri="bolt://localhost:7687", user="neo4j", password="password123")
+    db = Neo4jClient()
     user_records = db.run_query("MATCH (u:User) RETURN DISTINCT u.user_id AS uid")
     valid_uids = {str(r["uid"]) for r in user_records} if user_records else set()
 
@@ -51,7 +51,7 @@ def evaluate(n_samples=20):
 
     print(f"Loaded {len(test_samples)} valid samples for evaluation.\n")
 
-    db = Neo4jClient(uri="bolt://localhost:7687", user="neo4j", password="password123")
+    db = Neo4jClient()
     cb = ContextBuilder(db_client=db)
     
     # Pre-initialize LLM client

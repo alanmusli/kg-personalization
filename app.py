@@ -77,7 +77,7 @@ st.write(f"Interactive subgraph representing historical preferences for User {us
 
 def render_kg_graph(uid: str):
     net = Network(height="450px", width="100%", bgcolor="#0e1117", font_color="white", directed=True)
-    db = Neo4jClient(uri="bolt://localhost:7687", user=("neo4j"), password= ("password123"))
+    db = Neo4jClient()
 
     query = """
     MATCH (u:User {user_id: $uid})-[:REVIEWED]->(m:Movie)
@@ -184,7 +184,7 @@ if st.session_state.run_pipeline:
                     from src.retrieval.context_builder import ContextBuilder
                     from src.graph.neo_client import Neo4jClient
 
-                    db = Neo4jClient(uri="bolt://localhost:7687", user=("neo4j"), password= ("password123"))
+                    db = Neo4jClient()
                     cb = ContextBuilder(db)
                     candidate_tags = cb.get_user_candidate_tags_bfs(user_id)
                     kg_context = cb.get_context(user_id)
@@ -202,7 +202,7 @@ if st.session_state.run_pipeline:
             from src.retrieval.context_builder import ContextBuilder
             from src.graph.neo_client import Neo4jClient
 
-            db = Neo4jClient(uri="bolt://localhost:7687", user=("neo4j"), password=("password123"))
+            db = Neo4jClient()
             cb = ContextBuilder(db_client=db)
 
             ctx = cb.get_context(user_id)

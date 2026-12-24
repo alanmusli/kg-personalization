@@ -1,7 +1,13 @@
+import os, sys
+
 from neo4j import GraphDatabase
 
-URI = "bolt://localhost:7687"
-AUTH = ("neo4j", "password123")
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
+from config.settings import NEO4J_PASSWORD, NEO4J_URI, NEO4J_USER
+
+URI = NEO4J_URI
+AUTH = (NEO4J_USER, NEO4J_PASSWORD)
 
 CONSTRAINTS_AND_INDEXES = [
 

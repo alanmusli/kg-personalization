@@ -1,4 +1,7 @@
-import re
+import os, re, sys
+
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
 from sklearn.metrics import accuracy_score, f1_score
 from src.data_loader.dataset_parser import DataParser
 from src.inference.llm_client import run_baseline, run_rag, run_kg_rag
@@ -27,7 +30,7 @@ def evaluate_all():
     questions, output_map = parser.load()
 
     # 2. Иницијализација на ContextBuilder
-    db_client = Neo4jClient(uri="bolt://localhost:7687", user="neo4j", password="password123")
+    db_client = Neo4jClient()
     context_builder = ContextBuilder(db_client)
 
     # 3. Филтрирај само за корисниците што ти се изградени во Neo4j (пр. првите неколку)
